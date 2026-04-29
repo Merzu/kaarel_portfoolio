@@ -1,0 +1,505 @@
+/* --- MUUTUJAD (VAIKIMISI TUME TEEMA) --- */
+:root {
+    --bg-main: #0f1115; /* Väga sügav tumehall/must */
+    --bg-sec: #161a20;  /* Natuke heledam kastide jaoks */
+    --bg-nav: rgba(15, 17, 21, 0.95);
+    --text-main: #f3f4f6; /* Peaaegu valge tekst */
+    --text-muted: #9ca3af; /* Hallikas tekst alampealkirjadele */
+    --accent: #3b82f6; /* Modernne sinine aktsentvärv */
+    --accent-hover: #2563eb;
+    --border: #272d36;
+}
+
+/* --- HELE TEEMA (Aktiveerub nupuvajutusel) --- */
+body.light-mode {
+    --bg-main: #ffffff;
+    --bg-sec: #f8fafc;
+    --bg-nav: rgba(255, 255, 255, 0.95);
+    --text-main: #111827;
+    --text-muted: #4b5563;
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --border: #e5e7eb;
+}
+
+/* --- ÜLDISED SEADED --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- NAVIGATSIOON --- */
+.navbar {
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-nav);
+    backdrop-filter: blur(10px); /* Kergelt udune taust */
+    border-bottom: 1px solid var(--border);
+    z-index: 1000;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    color: var(--text-main);
+    letter-spacing: -0.5px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.theme-btn {
+    background: var(--bg-sec);
+    border: 1px solid var(--border);
+    color: var(--text-main);
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.theme-btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* --- SEKTSIOONIDE ÜLDISED STIILID --- */
+section {
+    padding: 100px 0;
+}
+
+.section-header {
+    margin-bottom: 50px;
+}
+
+.section-header h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 10px;
+}
+
+.line {
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+/* --- HERO (Avaleht) --- */
+.hero {
+    display: flex;
+    align-items: center;
+    min-height: calc(100vh - 70px);
+    padding: 60px 0;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+.hero-text {
+    flex: 1;
+}
+
+.hero-text h1 {
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+}
+
+.highlight {
+    color: var(--accent);
+}
+
+.subtitle {
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--accent);
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.2s;
+    border: 2px solid var(--accent);
+}
+
+.btn:hover {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 2px solid var(--border);
+}
+
+.btn-outline:hover {
+    border-color: var(--text-main);
+    background-color: transparent;
+    color: var(--text-main);
+}
+
+.btn-full {
+    display: block;
+    text-align: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.hero-graphic {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.hero-graphic img {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 12px;
+    object-fit: cover;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--border);
+}
+
+/* --- MINUST --- */
+.about {
+    background-color: var(--bg-sec);
+}
+
+.lead-text {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--accent);
+}
+
+.about-content p {
+    font-size: 1.1rem;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    max-width: 800px;
+}
+
+.subsection-title {
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+/* Sildid (Tags) */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tag {
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid var(--border);
+    background-color: var(--bg-main);
+}
+
+.tag.trait { color: #10b981; border-color: #064e3b; background: rgba(16, 185, 129, 0.1); }
+.tag.tech { color: var(--accent); border-color: rgba(59, 130, 246, 0.3); background: rgba(59, 130, 246, 0.1); }
+.tag.soft { color: #f59e0b; border-color: #78350f; background: rgba(245, 158, 11, 0.1); }
+
+.mt-2 { margin-top: 15px; }
+
+/* --- HARIDUS & KOGEMUS (AJATELG) --- */
+.timeline-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+}
+
+.timeline-column h3 {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.timeline-item {
+    padding-left: 20px;
+    border-left: 2px solid var(--border);
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -6px;
+    top: 0;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--accent);
+}
+
+.timeline-date {
+    font-size: 0.85rem;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.timeline-item h4 {
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+}
+
+.timeline-item p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.small-text {
+    font-size: 0.85rem !important;
+    margin-top: 5px;
+    font-style: italic;
+}
+
+/* --- OSKUSED --- */
+.skills {
+    background-color: var(--bg-sec);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.skill-box {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.skill-box h3 {
+    margin-bottom: 25px;
+    font-size: 1.3rem;
+}
+
+.skill-category {
+    margin-bottom: 20px;
+}
+
+.skill-level {
+    display: block;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    color: var(--text-muted);
+}
+
+.skill-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+}
+
+/* --- HUVID --- */
+.hobbies-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.hobby-card {
+    background-color: var(--bg-sec);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.hobby-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.hobby-card h3 {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.hobby-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.other-hobbies {
+    background-color: var(--bg-sec);
+    padding: 15px 25px;
+    border-radius: 8px;
+    border-left: 4px solid var(--accent);
+}
+
+.other-hobbies p {
+    color: var(--text-muted);
+}
+
+/* --- KONTAKT --- */
+.contact-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background-color: var(--bg-sec);
+    border: 1px solid var(--border);
+    padding: 40px;
+    border-radius: 12px;
+    text-align: left;
+}
+
+.contact-card h2 {
+    margin-bottom: 10px;
+}
+
+.contact-card > p {
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-item {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+}
+
+.contact-item .label {
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.contact-item .link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.contact-item .link:hover {
+    text-decoration: underline;
+}
+
+/* --- JALUS --- */
+footer {
+    text-align: center;
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    background-color: var(--bg-sec);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* --- MOBIILIVAADE --- */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+    .hero-graphic {
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .hero-text p {
+        margin: 0 auto 30px auto;
+    }
+    .nav-links {
+        display: none; /* Peidame mobiilis lingid puhtuse mõttes */
+    }
+    .timeline-grid, .skills-grid {
+        grid-template-columns: 1fr;
+    }
+}
